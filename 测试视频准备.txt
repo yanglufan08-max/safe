@@ -1,0 +1,8 @@
+# 创建视频下载脚本 download_test_videos.py
+# 你可以手动从B站/抖音下载10-20个短视频放入 data/test_videos/
+
+# 或使用 you-get 工具
+pip install you-get
+
+# 下载示例（替换为实际视频URL）
+# you-get -o data/test_videos "视频URL"

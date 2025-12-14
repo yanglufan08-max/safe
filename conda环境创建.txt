@@ -1,0 +1,17 @@
+# 创建新环境
+conda create -n watermark python=3.9 -y
+conda activate watermark
+
+# 安装PyTorch（根据你的CUDA版本选择）
+# CUDA 11.8
+pip install torch==2.0.1 torchvision==0.15.2 --index-url https://download.pytorch.org/whl/cu118
+
+# 如果没有GPU，使用CPU版本
+# pip install torch==2.0.1 torchvision==0.15.2
+
+# 安装其他依赖
+pip install numpy opencv-python pillow scikit-image matplotlib tqdm tensorboard
+pip install ffmpeg-python kornia lpips
+
+# 验证安装
+python -c "import torch; print(f'PyTorch: {torch.__version__}'); print(f'CUDA available: {torch.cuda.is_available()}')"

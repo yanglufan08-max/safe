@@ -1,0 +1,22 @@
+# 1. 训练模型（约需要几小时到一天，取决于GPU）
+cd video_watermark_project
+python src/train.py \
+    --train_data ./data/train2017 \
+    --epochs 50 \
+    --batch_size 32 \
+    --image_size 128 \
+    --message_length 32
+
+# 2. 查看训练过程
+tensorboard --logdir ./results/logs
+
+# 3. 评估模型
+python src/evaluate.py \
+    --checkpoint ./checkpoints/best.pth \
+    --test_data ./data/val2017 \
+    --output_dir ./results/evaluation
+
+# 4. 生成可视化演示
+python src/demo.py \
+    --checkpoint ./checkpoints/best.pth \
+    --input_image test.jpg

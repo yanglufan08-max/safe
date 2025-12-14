@@ -1,0 +1,9 @@
+# 方案A：下载COCO 2017训练集（推荐）
+cd data
+wget http://images.cocodataset.org/zips/train2017.zip
+wget http://images.cocodataset.org/zips/val2017.zip
+unzip train2017.zip
+unzip val2017.zip
+
+# 方案B：使用更小的数据集DIV2K（约7GB）
+# 从 https://data.vision.ee.ethz.ch/cvl/DIV2K/ 下载
